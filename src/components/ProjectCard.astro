@@ -8,8 +8,9 @@ interface Props {
   solution: string;
   tools: string[];
   status: Status;
+  period: string;
 }
-const { id, title, problem, solution, tools, status } = Astro.props;
+const { id, title, problem, solution, tools, status, period } = Astro.props;
 ---
 
 <a class="card reveal" href={`/projects/${id}`}>
@@ -17,6 +18,7 @@ const { id, title, problem, solution, tools, status } = Astro.props;
     <h3>{title}</h3>
     <span class={`badge ${status}`}>{statusLabel(status)}</span>
   </div>
+  <div class="period">{period}</div>
   <div class="label">Problem</div>
   <p>{problem}</p>
   <div class="label">Solution</div>
@@ -32,6 +34,11 @@ const { id, title, problem, solution, tools, status } = Astro.props;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
+  }
+  .period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
   }
   .tools {
     margin-top: 14px;

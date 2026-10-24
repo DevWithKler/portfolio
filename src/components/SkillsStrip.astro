@@ -1,5 +1,7 @@
 ---
 import { skillGroups } from '../data/skills';
+
+const anyLearning = skillGroups.some((g) => g.items.some((s) => s.learning));
 ---
 
 <div class="groups">
@@ -14,7 +16,7 @@ import { skillGroups } from '../data/skills';
     ))
   }
 </div>
-<p class="muted legend"><span class="pill learning">dashed</span> = currently learning</p>
+{anyLearning && <p class="muted legend"><span class="pill learning">dashed</span> = currently learning</p>}
 
 <style>
   .groups {

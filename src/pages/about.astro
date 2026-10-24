@@ -17,13 +17,43 @@ import SkillsStrip from '../components/SkillsStrip.astro';
         <div>
           <h2>Bio</h2>
           <p class="lead">
-            I'm a DevOps engineer at a bank. For the past 8 months I've handled CI/CD pipelines, server setup,
-            monitoring and deployments on an on-prem RHEL estate, including after-hours releases and incident response.
+            I'm a DevOps engineer with hands-on production experience designing and maintaining CI/CD pipelines,
+            infrastructure automation and DevSecOps practices in an enterprise banking environment.
           </p>
           <p class="lead muted">
-            That work is all on-prem, so I'm building the cloud side myself: AWS fundamentals, Terraform, containers and
-            Kubernetes. Every project here starts from a problem I've seen at work and rebuilds the answer in the open.
+            I'm expanding that on-prem expertise into AWS through applied portfolio projects. Before DevOps I trained
+            in full-stack development, AI/ML and computer vision, and I care about building reliable, secure and
+            well-tested systems.
           </p>
+
+          <h2 id="experience" class="spaced">Experience</h2>
+          <div class="entry">
+            <h3>DevOps Engineer</h3>
+            <div class="meta">Hong Leong Bank Berhad · Dec 2025 – Present</div>
+            <ul>
+              <li>Manage CI/CD pipelines and infrastructure automation for enterprise banking systems: Jenkins pipeline design, Ansible-driven configuration management and RHEL server administration.</li>
+              <li>Implement and maintain CI/CD pipelines for new projects and strengthen existing ones by integrating Fortify, SonarQube and SBOM/dependency vulnerability scanning into the deployment workflow.</li>
+              <li>Administer JFrog Artifactory, Apache proxy configurations and supporting services (Redis, MySQL, JBoss) across the on-prem stack.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3>Software Engineering Intern</h3>
+            <div class="meta">Tongle · Jul – Sep 2024</div>
+            <ul>
+              <li>Identified and documented usability bugs across the company's web and mobile applications.</li>
+              <li>Researched and recommended enhancements to improve user experience and engagement.</li>
+            </ul>
+          </div>
+
+          <h2 id="education" class="spaced">Education</h2>
+          <div class="entry">
+            <h3>Bachelor of Computer Science</h3>
+            <div class="meta">University of Southampton Malaysia · Apr 2021 – Jun 2025</div>
+            <p class="muted">
+              Focus areas: software development, game development, machine learning, computer vision and natural
+              language processing.
+            </p>
+          </div>
         </div>
         <div>
           <h2>Skills</h2>
@@ -40,6 +70,28 @@ import SkillsStrip from '../components/SkillsStrip.astro';
   }
   .lead {
     font-size: 1.15rem;
-    max-width: 52ch;
+    max-width: 56ch;
+  }
+  .spaced {
+    margin-top: 2em;
+  }
+  .entry {
+    margin-bottom: 24px;
+  }
+  .entry h3 {
+    margin-bottom: 2px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  .entry ul {
+    padding-left: 1.2em;
+    margin: 0;
+    max-width: 62ch;
+  }
+  .entry li {
+    margin-bottom: 6px;
   }
 </style>

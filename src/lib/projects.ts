@@ -7,6 +7,8 @@ export interface ProjectData {
   tools: string[];
   status: Status;
   priority: number;
+  period: string;
+  start?: string;
   repo?: string;
 }
 
@@ -20,7 +22,7 @@ export function sortProjects(list: Project[]): Project[] {
 }
 
 const labels: Record<Status, string> = {
-  live: 'Live',
+  live: 'Completed',
   'in-progress': 'In progress',
   planned: 'Planned',
 };

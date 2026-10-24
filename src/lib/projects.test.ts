@@ -3,7 +3,7 @@ import { sortProjects, statusLabel, type Project } from './projects';
 
 const p = (id: string, priority: number): Project => ({
   id,
-  data: { title: id, problem: '', solution: '', tools: [], status: 'planned', priority },
+  data: { title: id, problem: '', solution: '', tools: [], status: 'planned', priority, period: '' },
 });
 
 describe('sortProjects', () => {
@@ -21,7 +21,7 @@ describe('sortProjects', () => {
 
 describe('statusLabel', () => {
   it('maps each status to a display label', () => {
-    expect(statusLabel('live')).toBe('Live');
+    expect(statusLabel('live')).toBe('Completed');
     expect(statusLabel('in-progress')).toBe('In progress');
     expect(statusLabel('planned')).toBe('Planned');
   });

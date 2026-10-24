@@ -5,7 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { sortProjects, statusLabel, type Status } from '../../lib/projects';
 
 const all = sortProjects(await getCollection('projects'));
-const order: Status[] = ['in-progress', 'planned', 'live'];
+const order: Status[] = ['in-progress', 'live', 'planned'];
 const groups = order
   .map((s) => ({ status: s, items: all.filter((p) => p.data.status === s) }))
   .filter((g) => g.items.length > 0);

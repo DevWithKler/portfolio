@@ -4,7 +4,8 @@ problem: Container workloads need scheduling, scaling and rollout handling that 
 solution: Deploy a sample app to Kubernetes (kind locally, then EKS) with manifests, health probes and rolling updates.
 tools: [Kubernetes, kind, AWS EKS, Docker, kubectl]
 status: planned
-priority: 5
+priority: 8
+period: Planned
 ---
 
 ## Problem

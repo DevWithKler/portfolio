@@ -10,7 +10,10 @@ export async function getStaticPaths() {
 }
 
 const diagrams: Record<string, string[]> = {
-  'devsecops-cicd-pipeline': ['Commit', 'GitHub Actions', 'SonarQube + SBOM scan', 'Docker image', 'AWS ECS'],
+  'devsecops-cicd-pipeline': ['JFrog Artifactory', 'Build', 'SonarQube / Fortify SAST', 'SBOM + dependency scan', 'Terraform', 'AWS EC2'],
+  'ai-agent-devsecops-eks': ['Secret detection', 'SAST + SCA', 'Image scan + SBOM', 'Policy admission', 'AWS EKS'],
+  'kira-kira-expense-tracker': ['Commit [deploy]', 'GitHub Actions', 'Release build', 'Firebase App Distribution', 'Tester notified'],
+  'visually-impaired-navigation': ['Camera', 'Object detection', 'Multilingual voice guidance', 'Flutter app'],
   'terraform-ansible-aws': ['Terraform', 'VPC + EC2', 'Ansible roles', 'Apache / MySQL Router / Redis'],
   'monitoring-prometheus-grafana': ['Exporters', 'Prometheus', 'Alertmanager', 'Grafana'],
   'reverse-proxy': ['Client', 'IP allowlist', 'Nginx / Apache proxy', 'Backend apps'],

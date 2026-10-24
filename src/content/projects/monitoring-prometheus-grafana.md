@@ -4,7 +4,8 @@ problem: Without dashboards and alerts, problems on a self-hosted setup are foun
 solution: Run Prometheus and Grafana with Docker Compose to collect metrics and alert on a homelab media stack.
 tools: [Prometheus, Grafana, Docker Compose, Alertmanager, Linux]
 status: planned
-priority: 3
+priority: 6
+period: Planned
 ---
 
 ## Problem

@@ -11,6 +11,8 @@ const projects = defineCollection({
     tools: z.array(z.string()),
     status: z.enum(['live', 'in-progress', 'planned']),
     priority: z.number(),
+    period: z.string(),
+    start: z.string().optional(),
     repo: z.string().url().optional(),
   }),
 });

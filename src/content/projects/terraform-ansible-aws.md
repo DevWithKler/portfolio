@@ -4,7 +4,8 @@ problem: Server setup is only repeatable if the infrastructure underneath it is 
 solution: Terraform provisions the network and servers on AWS. Ansible roles then configure the web, database router and cache layers the same way every time.
 tools: [Terraform, Ansible, AWS VPC, EC2, Security Groups, Apache, MySQL Router, Redis]
 status: planned
-priority: 2
+priority: 5
+period: Planned
 ---
 
 ## Problem

@@ -8,50 +8,39 @@ export interface SkillGroup {
   items: Skill[];
 }
 
+const list = (names: string[]): Skill[] => names.map((name) => ({ name }));
+
 export const skillGroups: SkillGroup[] = [
   {
-    name: 'CI/CD',
-    items: [
-      { name: 'Jenkins' },
-      { name: 'SonarQube' },
-      { name: 'Fortify' },
-      { name: 'cdxgen + dep-scan' },
-      { name: 'JFrog Artifactory' },
-      { name: 'GitHub Actions', learning: true },
-    ],
+    name: 'DevOps & Cloud',
+    items: list([
+      'Jenkins',
+      'Ansible',
+      'Terraform',
+      'Docker',
+      'AWS EC2',
+      'VPC',
+      'IAM',
+      'S3',
+      'Route 53',
+      'Security Groups',
+      'Kubernetes (EKS)',
+      'Linux (RHEL)',
+      'Apache proxy',
+      'Redis',
+      'MySQL',
+      'JBoss',
+    ]),
   },
   {
-    name: 'Infrastructure as Code',
-    items: [{ name: 'Ansible' }, { name: 'Terraform', learning: true }],
+    name: 'DevSecOps & Security',
+    items: list(['SonarQube', 'Fortify', 'SBOM scanning', 'Dependency scanning', 'JFrog Artifactory']),
   },
+  { name: 'Monitoring', items: list(['Zabbix', 'Nagios']) },
   {
-    name: 'Cloud',
-    items: [
-      { name: 'AWS EC2', learning: true },
-      { name: 'VPC', learning: true },
-      { name: 'Security Groups', learning: true },
-      { name: 'IAM', learning: true },
-      { name: 'S3', learning: true },
-      { name: 'Route 53', learning: true },
-    ],
+    name: 'Development',
+    items: list(['React', 'Node.js', 'Express.js', 'Tailwind CSS', 'Flutter', 'Python', 'Java', 'JavaScript', 'Haskell', 'C++']),
   },
-  {
-    name: 'Containers',
-    items: [{ name: 'Docker' }, { name: 'Kubernetes', learning: true }, { name: 'OpenShift', learning: true }],
-  },
-  {
-    name: 'Monitoring',
-    items: [{ name: 'Zabbix' }, { name: 'Nagios' }, { name: 'Prometheus', learning: true }, { name: 'Grafana', learning: true }],
-  },
-  {
-    name: 'OS & Servers',
-    items: [
-      { name: 'RHEL' },
-      { name: 'Apache proxy' },
-      { name: 'MySQL Router' },
-      { name: 'Redis' },
-      { name: 'JBoss' },
-      { name: 'JDK' },
-    ],
-  },
+  { name: 'AI / ML', items: list(['TensorFlow', 'PyTorch']) },
+  { name: 'Other Tools', items: list(['Git', 'GitHub', 'Figma', 'Firebase', 'Unity']) },
 ];

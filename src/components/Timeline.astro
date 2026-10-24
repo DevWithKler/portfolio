@@ -1,0 +1,197 @@
+---
+import { statusLabel } from '../lib/projects';
+import type { TimelineEvent } from '../lib/timeline';
+
+interface Props {
+  events: TimelineEvent[];
+}
+const { events } = Astro.props;
+const kindLabel = { education: 'Education', work: 'Work', project: 'Project' } as const;
+const done = events.filter((e) => e.status !== 'planned').length;
+---
+
+<div class="tl-wrap">
+  <div class="tl-controls">
+    <button type="button" data-tl="prev" aria-label="Scroll timeline back">←</button>
+    <button type="button" data-tl="next" aria-label="Scroll timeline forward">→</button>
+  </div>
+  <div class="tl-scroll" tabindex="0" role="region" aria-label="Career and project timeline">
+    <ol class="tl" style={`--n:${events.length};--done:${done}`}>
+      {
+        events.map((e, i) => (
+          <li class={`ev ${e.kind} ${i % 2 ? 'down' : 'up'} ${e.status === 'planned' ? 'future' : ''}`} data-now={i === done - 1 ? '' : undefined}>
+            <a class="ev-card" href={e.href}>
+              <span class="ev-top">
+                <span class="ev-kind">{kindLabel[e.kind]}</span>
+                {e.status && <span class={`badge ${e.status}`}>{statusLabel(e.status)}</span>}
+              </span>
+              <strong>{e.label}</strong>
+              <span class="ev-when">{e.period}</span>
+            </a>
+            <span class="dot" aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<style>
+  .tl-wrap {
+    position: relative;
+  }
+  .tl-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tl-controls button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid #3f3f46;
+    border-radius: 99px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .tl-controls button:hover {
+    border-color: var(--g2);
+  }
+  .tl-scroll {
+    overflow-x: auto;
+    padding: 8px 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+  }
+  .tl {
+    --w: 300px;
+    --h: 470px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    width: calc(var(--w) * var(--n));
+    position: relative;
+  }
+  /* base line (dashed = ahead) and progress line (solid up to the latest finished item) */
+  .tl::before,
+  .tl::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--h) / 2 - 1px);
+    height: 2px;
+  }
+  .tl::before {
+    right: 0;
+    background: repeating-linear-gradient(90deg, #3f3f46 0 8px, transparent 8px 16px);
+  }
+  .tl::after {
+    width: calc(var(--w) * (var(--done) - 0.5));
+    background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3));
+  }
+  .ev {
+    position: relative;
+    flex: 0 0 var(--w);
+    height: var(--h);
+  }
+  .dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--g2);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
+    z-index: 1;
+  }
+  .ev.education .dot { border-color: var(--g1); box-shadow: 0 0 14px rgba(129, 140, 248, 0.5); }
+  .ev.project .dot { border-color: var(--g3); box-shadow: 0 0 14px rgba(52, 211, 153, 0.5); }
+  .ev.future .dot { border-style: dashed; border-color: #71717a; box-shadow: none; }
+  .ev::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    background: #3f3f46;
+  }
+  .ev.up::before { top: calc(50% - 44px); height: 44px; }
+  .ev.down::before { top: 50%; height: 44px; }
+  .ev-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #18181b, var(--bg));
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ev.up .ev-card { bottom: calc(50% + 44px); }
+  .ev.down .ev-card { top: calc(50% + 44px); }
+  .ev-card:hover { border-color: var(--g2); }
+  .ev.future .ev-card { border-style: dashed; opacity: 0.8; }
+  .ev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ev-kind {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ev-when {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  strong {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 799px) {
+    .tl-controls { display: none; }
+    .tl-scroll { overflow: visible; }
+    .tl {
+      --h: auto;
+      display: block;
+      width: auto;
+      padding-left: 28px;
+    }
+    .tl::before, .tl::after { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+    .tl::before { background: repeating-linear-gradient(180deg, #3f3f46 0 8px, transparent 8px 16px); }
+    .tl::after { height: calc(100% * var(--done) / var(--n)); background: linear-gradient(180deg, var(--g1), var(--g2), var(--g3)); }
+    .ev { height: auto; margin-bottom: 16px; }
+    .ev::before { display: none; }
+    .ev-card, .ev.up .ev-card, .ev.down .ev-card { position: static; }
+    .dot { left: -28px; top: 20px; transform: none; }
+  }
+</style>
+
+<script>
+  const scroller = document.querySelector<HTMLElement>('.tl-scroll');
+  if (scroller) {
+    document.querySelectorAll<HTMLElement>('[data-tl]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const dir = b.dataset.tl === 'next' ? 1 : -1;
+        scroller.scrollBy({ left: dir * scroller.clientWidth * 0.7, behavior: 'smooth' });
+      }),
+    );
+    const now = scroller.querySelector<HTMLElement>('[data-now]');
+    if (now && scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft = Math.max(0, now.offsetLeft - scroller.clientWidth * 0.55);
+    }
+  }
+</script>

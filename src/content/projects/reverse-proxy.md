@@ -4,7 +4,8 @@ problem: Proxy config edited by hand on servers is hard to review, repeat or rol
 solution: Package an Nginx or Apache reverse proxy in Docker with config in version control and an IP allowlist in front of each app.
 tools: [Nginx, Apache, Docker, Docker Compose]
 status: planned
-priority: 4
+priority: 7
+period: Planned
 ---
 
 ## Problem
