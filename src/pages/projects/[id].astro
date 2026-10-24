@@ -25,53 +25,76 @@ const nodes = diagrams[entry.id];
 
 <Base title={`${title} · Prabhjot Singh`} description={problem}>
   <section>
-    <div class="container narrow">
+    <div class="container">
       <p><a href="/projects" class="muted">← All projects</a></p>
       <span class={`badge ${status}`}>{statusLabel(status)}</span>
       <h1>{title}</h1>
       <p class="muted lead">{solution}</p>
-      <div class="pills">{tools.map((t) => <span class="pill">{t}</span>)}</div>
 
-      {
-        nodes && (
+      <div class="split-layout main-wide body">
+        <div class="prose"><Content /></div>
+        <aside class="side">
           <div class="block">
-            <div class="eyebrow">Architecture</div>
-            <Diagram nodes={nodes} />
+            <div class="eyebrow">Tools</div>
+            <div class="pills">{tools.map((t) => <span class="pill">{t}</span>)}</div>
           </div>
-        )
-      }
-
-      <div class="block prose"><Content /></div>
-
-      {
-        repo && (
-          <p>
-            <a class="btn" href={repo} rel="noopener">View repository →</a>
-          </p>
-        )
-      }
+          {
+            nodes && (
+              <div class="block">
+                <div class="eyebrow">Architecture</div>
+                <Diagram nodes={nodes} />
+              </div>
+            )
+          }
+          {
+            repo && (
+              <p class="block">
+                <a class="btn" href={repo} rel="noopener">View repository →</a>
+              </p>
+            )
+          }
+        </aside>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .narrow {
-    max-width: 960px;
-  }
   .lead {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
+    max-width: 70ch;
+  }
+  .body {
+    margin-top: 40px;
   }
   .block {
-    margin-top: 32px;
+    margin-bottom: 36px;
   }
   .block .eyebrow {
     margin-bottom: 10px;
   }
+  .prose {
+    font-size: 1.08rem;
+    max-width: 70ch;
+  }
   .prose :global(h2) {
-    font-size: 1.2rem;
-    margin-top: 1.6em;
+    font-size: 1.3rem;
+    margin-top: 0;
+  }
+  .prose :global(h2:not(:first-child)) {
+    margin-top: 1.8em;
   }
   .prose :global(ul) {
     padding-left: 1.2em;
+  }
+  .side {
+    border-left: 1px solid var(--border);
+    padding-left: clamp(0px, 2vw, 40px);
+  }
+  @media (max-width: 999px) {
+    .side {
+      border-left: 0;
+      padding-left: 0;
+    }
   }
 </style>

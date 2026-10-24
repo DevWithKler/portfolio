@@ -8,7 +8,7 @@
   --g2: #22d3ee;
   --g3: #34d399;
   --radius: 14px;
-  --max: 1280px;
+  --max: 1680px;
 }
 
 *,
@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: clamp(16px, 0.5vw + 10px, 21px);
 }
 
 body {
@@ -42,8 +43,8 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 700; }
-h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+h1 { font-size: clamp(2.4rem, 3.4vw, 4.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
 h3 { font-size: 1.1rem; }
 
 p { margin: 0 0 1em; }
@@ -52,11 +53,11 @@ p { margin: 0 0 1em; }
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 48px);
+  padding: 0 clamp(16px, 5vw, 96px);
 }
 
 section {
-  padding: 56px 0;
+  padding: clamp(48px, 6vw, 112px) 0;
 }
 
 .eyebrow {
@@ -119,7 +120,7 @@ section {
   display: block;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: clamp(20px, 1.8vw, 32px);
   background: linear-gradient(180deg, #18181b, var(--bg));
   text-decoration: none;
   transition: border-color 0.2s, transform 0.2s;
@@ -141,7 +142,15 @@ a.card:hover { border-color: var(--g2); }
 .grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .badge {
@@ -187,7 +196,7 @@ a.card:hover { border-color: var(--g2); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  height: 64px;
   gap: 12px;
 }
 
@@ -202,4 +211,24 @@ a.card:hover { border-color: var(--g2); }
   padding: 24px 0;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* Desktop two-column page layout: main content + sidebar */
+.split-layout {
+  display: grid;
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .split-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .split-layout.main-wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+  .sticky {
+    position: sticky;
+    top: 96px;
+  }
 }
