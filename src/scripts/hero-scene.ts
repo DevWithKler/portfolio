@@ -4,8 +4,6 @@ import { keyPosition } from '../lib/keyboard';
 export interface HeroScene {
   /** Animate a keystroke for this character. */
   press(ch: string): void;
-  /** Text shown on the monitor, one entry per line. */
-  setScreen(lines: string[], caret: boolean): void;
   /** Stop rendering and free GPU resources. */
   destroy(): void;
 }
@@ -70,15 +68,15 @@ export function createHeroScene(canvas: HTMLCanvasElement, stage: HTMLElement, a
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(3.4, 2.3, 5.4);
-  camera.lookAt(0.5, 1.2, 0);
+  camera.position.set(3.0, 2.2, 4.6);
+  camera.lookAt(0.35, 1.15, 0);
 
   scene.add(new THREE.HemisphereLight(0xc7d2fe, 0x18181b, 1.1));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(3, 5, 4);
   scene.add(sun);
-  const glow = new THREE.PointLight(0x22d3ee, 2.2, 3);
-  glow.position.set(1.0, 1.2, 0.5);
+  const glow = new THREE.PointLight(0x22d3ee, 2.4, 3);
+  glow.position.set(0.9, 1.3, 0.6);
   scene.add(glow);
   const rim = new THREE.PointLight(0x818cf8, 6, 6);
   rim.position.set(-2, 2.5, -1.5);
@@ -101,8 +99,15 @@ export function createHeroScene(canvas: HTMLCanvasElement, stage: HTMLElement, a
   scene.add(disc);
 
   // Desk
-  scene.add(box(2.4, 0.12, 1.6, 0x23232b, 1.1, 0.75, 0));
-  for (const [x, z] of [[0.05, 0.7], [0.05, -0.7], [2.15, 0.7], [2.15, -0.7]]) scene.add(box(0.1, 0.7, 0.1, 0x18181d, x, 0.35, z));
+  scene.add(box(1.9, 0.12, 1.5, 0x23232b, 0.8, 0.75, 0));
+  for (const [x, z] of [[-0.05, 0.65], [-0.05, -0.65], [1.65, 0.65], [1.65, -0.65]]) scene.add(box(0.1, 0.7, 0.1, 0x18181d, x, 0.35, z));
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.13, 16), mat(0xf8fafc, { flatShading: false }));
+  mug.position.set(1.15, 0.875, -0.5);
+  scene.add(mug);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 8, 12, Math.PI), mat(0xf8fafc, { flatShading: false }));
+  handle.position.set(1.15, 0.875, -0.43);
+  handle.rotation.set(0, 0, 0);
+  scene.add(handle);
 
   // Chair
   scene.add(box(0.85, 0.1, 0.85, 0x2e2e38, -0.25, 0.5, 0));
@@ -211,59 +216,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, stage: HTMLElement, a
   addKey('3:4.5', 3, 4.5, 5);
   const pressedKeys: { mesh: THREE.Mesh; t: number }[] = [];
 
-  // Monitor with a canvas texture
-  const monitor = new THREE.Group();
-  monitor.position.set(1.4, 0.81, 0.1);
-  monitor.rotation.y = -0.55;
-  monitor.scale.setScalar(1.2);
-  scene.add(monitor);
-  monitor.add(box(0.1, 0.4, 0.1, 0x18181d, -0.04, 0.2, 0));
-  monitor.add(box(0.5, 0.03, 0.4, 0x18181d, -0.04, 0.015, 0));
-  const bezel = box(1.42, 0.92, 0.06, 0x0b0b0f, 0, 0.88, 0);
-  monitor.add(bezel);
-
-  const sc = document.createElement('canvas');
-  sc.width = 1024;
-  sc.height = 640;
-  const ctx = sc.getContext('2d')!;
-  const tex = new THREE.CanvasTexture(sc);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.825), new THREE.MeshBasicMaterial({ map: tex }));
-  screen.position.set(0, 0.88, 0.032);
-  monitor.add(screen);
-
-  let screenLines: string[] = [];
-  let screenCaret = true;
-  const drawScreen = () => {
-    ctx.fillStyle = '#0b0f19';
-    ctx.fillRect(0, 0, 1024, 640);
-    ctx.fillStyle = '#18181b';
-    ctx.fillRect(0, 0, 1024, 64);
-    ['#f87171', '#fbbf24', '#34d399'].forEach((c, i) => {
-      ctx.fillStyle = c;
-      ctx.beginPath();
-      ctx.arc(40 + i * 36, 32, 11, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.fillStyle = '#71717a';
-    ctx.font = '28px ui-monospace, Menlo, monospace';
-    ctx.fillText('prabhjot.dev', 400, 42);
-    ctx.font = 'bold 54px ui-monospace, Menlo, monospace';
-    const lines = screenLines.length ? screenLines : [''];
-    lines.forEach((line, i) => {
-      ctx.fillStyle = i === 0 ? '#e4e4e7' : '#22d3ee';
-      ctx.fillText(line, 48, 190 + i * 96);
-    });
-    if (screenCaret) {
-      const last = lines.length - 1;
-      const w = ctx.measureText(lines[last]).width;
-      ctx.fillStyle = '#34d399';
-      ctx.fillRect(48 + w + 6, 190 + last * 96 - 46, 26, 56);
-    }
-    tex.needsUpdate = true;
-  };
-  drawScreen();
-
   // Resize
   const resize = () => {
     const w = stage.clientWidth || 1;
@@ -319,10 +271,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, stage: HTMLElement, a
       }
     }
     ring.material.opacity = 0.4 + Math.sin(t * 2) * 0.1;
-    if (Math.floor(t * 2) % 2 !== (screenCaret ? 0 : 1)) {
-      screenCaret = !screenCaret;
-      drawScreen();
-    }
     updateArms(dt);
     renderer.render(scene, camera);
   };
@@ -351,12 +299,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, stage: HTMLElement, a
         (key.material as THREE.MeshStandardMaterial).emissive.setHex(0x22d3ee);
         pressedKeys.push({ mesh: key, t: 0.12 });
       }
-    },
-    setScreen(lines, caret) {
-      screenLines = lines;
-      screenCaret = caret;
-      drawScreen();
-      if (!animate) renderer.render(scene, camera);
     },
     destroy() {
       cancelAnimationFrame(raf);

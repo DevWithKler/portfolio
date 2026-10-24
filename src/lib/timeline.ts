@@ -13,34 +13,7 @@ export interface TimelineEvent {
   href?: string;
 }
 
-export const careerEvents: TimelineEvent[] = [
-  {
-    id: 'education',
-    start: '2021-04',
-    label: 'BSc Computer Science, University of Southampton Malaysia',
-    period: 'Apr 2021 – Jun 2025',
-    kind: 'education',
-    href: '/about#education',
-  },
-  {
-    id: 'tongle',
-    start: '2024-07',
-    label: 'Software Engineering Intern, Tongle',
-    period: 'Jul – Sep 2024',
-    kind: 'work',
-    href: '/about#experience',
-  },
-  {
-    id: 'hlb',
-    start: '2025-12',
-    label: 'DevOps Engineer, Hong Leong Bank',
-    period: 'Dec 2025 – Present',
-    kind: 'work',
-    href: '/about#experience',
-  },
-];
-
-/** Career and project events in date order; planned projects come last, by priority. */
+/** Events in date order; planned projects come last, by priority. */
 export function buildTimeline(projects: Project[], career: TimelineEvent[]): TimelineEvent[] {
   const done = projects.filter((p) => p.data.status !== 'planned');
   const planned = projects.filter((p) => p.data.status === 'planned');

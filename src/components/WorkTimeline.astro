@@ -1,0 +1,143 @@
+---
+import { spanPercent, workDuration, workEvents } from '../lib/work';
+
+const now = new Date();
+const nowYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+const axisStart = `${Math.min(...workEvents.map((e) => Number(e.start.slice(0, 4))))}-01`;
+const axisEnd = `${now.getFullYear()}-12`;
+const total = Number(axisEnd.slice(0, 4)) - Number(axisStart.slice(0, 4)) + 1;
+const years = Array.from({ length: total }, (_, i) => Number(axisStart.slice(0, 4)) + i);
+const bars = workEvents.map((e) => ({
+  e,
+  ...spanPercent(e.start, e.end ?? nowYm, axisStart, axisEnd),
+  duration: workDuration(e, now),
+}));
+const todayLeft = spanPercent(nowYm, nowYm, axisStart, axisEnd);
+---
+
+<div class="work">
+  <div class="axis" aria-hidden="true">
+    {years.map((y, i) => <span class="year" style={`left:${(i / total) * 100}%`}>{y}</span>)}
+    <div class="lane">
+      {
+        bars.map(({ e, left, width }) => (
+          <div class={`bar ${e.end === null ? 'current' : ''}`} style={`left:${left}%;width:${width}%`} title={`${e.company}, ${e.period}`} />
+        ))
+      }
+      <div class="today" style={`left:${todayLeft.left + todayLeft.width}%`}><span>today</span></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    {
+      bars.map(({ e, duration }) => (
+        <article class="card">
+          <div class="top">
+            <span class="type">{e.type}</span>
+            <span class="badge">{duration}</span>
+          </div>
+          <h3>{e.company}</h3>
+          <div class="role">{e.role}</div>
+          <div class="period">{e.period}</div>
+          <p>{e.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .work {
+    display: grid;
+    gap: 32px;
+  }
+  .axis {
+    position: relative;
+    padding-top: 28px;
+  }
+  .year {
+    position: absolute;
+    top: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-left: 8px;
+    border-left: 1px solid var(--border);
+    height: 100px;
+  }
+  .lane {
+    position: relative;
+    height: 44px;
+    border-radius: 99px;
+    background: #111113;
+    border: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .bar {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    min-width: 14px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--g1), var(--g2));
+  }
+  .bar.current {
+    background: linear-gradient(90deg, var(--g2), var(--g3));
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+  }
+  .today {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    width: 0;
+    border-left: 1px dashed var(--g3);
+  }
+  .today span {
+    position: absolute;
+    bottom: -22px;
+    left: 0;
+    transform: translateX(-100%);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--g3);
+    padding-right: 6px;
+  }
+  .cards {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  @media (min-width: 600px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .type {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .badge {
+    color: var(--g3);
+    border-color: var(--g3);
+  }
+  .role {
+    color: var(--text);
+  }
+  .period {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+</style>

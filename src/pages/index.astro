@@ -2,9 +2,11 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
-import { buildTimeline, careerEvents } from '../lib/timeline';
+import WorkTimeline from '../components/WorkTimeline.astro';
+import { buildTimeline } from '../lib/timeline';
 
-const events = buildTimeline(await getCollection('projects'), careerEvents);
+const done = (await getCollection('projects')).filter((p) => p.data.status !== 'planned');
+const events = buildTimeline(done, []);
 ---
 
 <Base title="Prabhjot Singh · DevOps Engineer">
@@ -13,8 +15,8 @@ const events = buildTimeline(await getCollection('projects'), careerEvents);
       <div class="copy">
         <div class="eyebrow">DevOps Engineer</div>
         <h1 data-hero-title>
-          <span data-type data-line="0">I make deploys </span><span class="gradient-text" data-type data-line="0">boring</span><br />
-          <span data-type data-line="1">and infra </span><span class="gradient-text" data-type data-line="1">repeatable.</span>
+          <span data-type>From </span><span class="gradient-text" data-type>commit</span><span data-type> to </span><span class="gradient-text" data-type>cloud,</span><br />
+          <span data-type>shipped </span><span class="gradient-text" data-type>securely.</span>
         </h1>
         <p class="lead muted">
           I'm Prabhjot Singh, a DevOps engineer at Hong Leong Bank. I build DevSecOps pipelines and cloud
@@ -34,11 +36,22 @@ const events = buildTimeline(await getCollection('projects'), careerEvents);
   <section>
     <div class="container">
       <div class="center head">
-        <div class="eyebrow">Timeline</div>
-        <h2>Where I've been and <span class="gradient-text">what's next.</span></h2>
-        <p class="muted">Education, work and projects in order. Dashed items are planned.</p>
+        <div class="eyebrow">Projects</div>
+        <h2>What I've <span class="gradient-text">built.</span></h2>
+        <p class="muted">Finished and in-progress projects, in order.</p>
       </div>
       <Timeline events={events} />
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="center head">
+        <div class="eyebrow">Work</div>
+        <h2>Where I've <span class="gradient-text">worked.</span></h2>
+        <p class="muted">Employers, roles and how long I was there.</p>
+      </div>
+      <WorkTimeline />
     </div>
   </section>
 </Base>
@@ -57,7 +70,7 @@ const events = buildTimeline(await getCollection('projects'), careerEvents);
     gap: 24px;
     align-items: center;
   }
-  @media (min-width: 1000px) {
+  @media (min-width: 760px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     }
