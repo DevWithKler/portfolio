@@ -11,14 +11,14 @@ const links = [
 
 <Base title="Contact · Prabhjot Singh">
   <section>
-    <div class="container">
+    <div class="container center">
       <div class="eyebrow">Contact</div>
       <h1>Let's <span class="gradient-text">talk.</span></h1>
       <p class="muted lead">Open to DevOps and cloud roles.</p>
       <div class="grid list">
         {
           links.map((l) => (
-            <a class="card" href={l.href} rel="noopener">
+            <a class="card left" href={l.href} rel="noopener">
               <div class="label">{l.label}</div>
               <p class="value">{l.value}</p>
             </a>
@@ -32,6 +32,9 @@ const links = [
 <style>
   .lead {
     font-size: 1.15rem;
+  }
+  .left {
+    text-align: left;
   }
   .list {
     margin-top: 32px;

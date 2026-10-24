@@ -232,3 +232,17 @@ a.card:hover { border-color: var(--g2); }
     top: 96px;
   }
 }
+
+/* Centered page headers */
+.center {
+  text-align: center;
+}
+.center .lead,
+.center .muted.lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+.center .cta,
+.center .pills {
+  justify-content: center;
+}

@@ -11,8 +11,7 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
 
 <Base title="Prabhjot Singh · DevOps Engineer">
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
+    <div class="container center">
       <div class="eyebrow">DevOps Engineer</div>
       <h1>
         I make deploys <RotatingWord words={['boring', 'secure', 'automated']} /><br />
@@ -26,31 +25,36 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
         <a class="btn primary" href="/projects">View projects</a>
         <a class="btn" href="/cv.pdf" download>CV ↓</a>
       </div>
+      <div class="now" aria-label="Currently">
+        <div class="card">
+          <div class="label">Background</div>
+          <p>On-prem DevOps: CI/CD, Ansible, monitoring, RHEL servers</p>
+        </div>
+        <div class="card">
+          <div class="label">Now building</div>
+          <p>5 AWS and container projects, all in public</p>
+        </div>
+        <div class="card">
+          <div class="label">Target</div>
+          <p>AWS: EC2, VPC, IAM, S3, Route 53</p>
+        </div>
       </div>
-      <aside class="card now" aria-label="Currently">
-        <div class="label">Background</div>
-        <p>On-prem DevOps: CI/CD, Ansible, monitoring, RHEL servers</p>
-        <div class="label">Now building</div>
-        <p>5 AWS and container projects, all in public</p>
-        <div class="label">Target</div>
-        <p>AWS: EC2, VPC, IAM, S3, Route 53</p>
-      </aside>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2>Featured projects</h2>
+      <h2 class="center">Featured projects</h2>
       <div class="grid">
         {featured.map((p) => <ProjectCard id={p.id} {...p.data} />)}
       </div>
-      <p><a href="/projects">All projects →</a></p>
+      <p class="center"><a href="/projects">All projects →</a></p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2>Skills</h2>
+      <h2 class="center">Skills</h2>
       <SkillsStrip />
     </div>
   </section>
@@ -60,23 +64,8 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
   .hero {
     padding-top: clamp(48px, 5vw, 96px);
   }
-  .hero-grid {
-    display: grid;
-    gap: 40px;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .hero-grid {
-      grid-template-columns: 1.5fr 1fr;
-    }
-  }
-  .now {
-    max-width: 560px;
-    justify-self: end;
-    width: 100%;
-  }
   .lead {
-    max-width: 56ch;
+    max-width: 62ch;
     font-size: 1.2rem;
     margin-top: 20px;
   }
@@ -85,5 +74,16 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
+  }
+  .now {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(40px, 4vw, 72px);
+    text-align: left;
+  }
+  @media (min-width: 800px) {
+    .now {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

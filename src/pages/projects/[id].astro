@@ -26,10 +26,12 @@ const nodes = diagrams[entry.id];
 <Base title={`${title} · Prabhjot Singh`} description={problem}>
   <section>
     <div class="container">
-      <p><a href="/projects" class="muted">← All projects</a></p>
-      <span class={`badge ${status}`}>{statusLabel(status)}</span>
-      <h1>{title}</h1>
-      <p class="muted lead">{solution}</p>
+      <div class="center">
+        <p><a href="/projects" class="muted">← All projects</a></p>
+        <span class={`badge ${status}`}>{statusLabel(status)}</span>
+        <h1>{title}</h1>
+        <p class="muted lead">{solution}</p>
+      </div>
 
       <div class="split-layout main-wide body">
         <div class="prose"><Content /></div>

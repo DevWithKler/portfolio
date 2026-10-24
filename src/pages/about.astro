@@ -5,30 +5,39 @@ import SkillsStrip from '../components/SkillsStrip.astro';
 
 <Base title="About · Prabhjot Singh">
   <section>
-    <div class="container split-layout">
-      <div class="sticky">
+    <div class="container">
+      <div class="center">
         <div class="eyebrow">About</div>
         <h1>Hi, I'm <span class="gradient-text">Prabhjot.</span></h1>
-        <p class="lead">
-          I'm a DevOps engineer at a bank. For the past 8 months I've handled CI/CD pipelines, server setup,
-          monitoring and deployments on an on-prem RHEL estate, including after-hours releases and incident response.
-        </p>
-        <p class="lead muted">
-          That work is all on-prem, so I'm building the cloud side myself: AWS fundamentals, Terraform, containers and
-          Kubernetes. Every project here starts from a problem I've seen at work and rebuilds the answer in the open.
-        </p>
         <p class="muted">The CV is a short version of this site.</p>
         <p><a class="btn primary" href="/cv.pdf" download>Download CV ↓</a></p>
       </div>
-      <div>
-        <h2>Skills</h2>
-        <SkillsStrip />
+
+      <div class="split-layout about">
+        <div>
+          <h2>Bio</h2>
+          <p class="lead">
+            I'm a DevOps engineer at a bank. For the past 8 months I've handled CI/CD pipelines, server setup,
+            monitoring and deployments on an on-prem RHEL estate, including after-hours releases and incident response.
+          </p>
+          <p class="lead muted">
+            That work is all on-prem, so I'm building the cloud side myself: AWS fundamentals, Terraform, containers and
+            Kubernetes. Every project here starts from a problem I've seen at work and rebuilds the answer in the open.
+          </p>
+        </div>
+        <div>
+          <h2>Skills</h2>
+          <SkillsStrip />
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .about {
+    margin-top: clamp(40px, 5vw, 80px);
+  }
   .lead {
     font-size: 1.15rem;
     max-width: 52ch;
