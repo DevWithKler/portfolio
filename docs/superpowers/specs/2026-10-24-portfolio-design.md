@@ -20,7 +20,7 @@ Dark, system sans-serif, gradient accent words (indigo `#818cf8` → cyan `#22d3
 - `/projects/<slug>` Detail: problem, approach, architecture diagram, outcome, repo link (hidden if none).
 - `/about` Bio, skills grouped (CI/CD, IaC, Cloud, Monitoring, OS & Servers), CV download.
 - `/contact` Email, GitHub, LinkedIn. Placeholder values until user supplies real ones.
-- Nav on all pages: Projects, About, Contact, CV ↓ (`/cv.pdf`).
+- Nav on all pages: Projects, About, Contact, CV ↓ (external link, `CV_URL` in `src/data/site.ts`).
 
 ## Content (one Markdown file per project, frontmatter: title, problem, solution, tools[], status, priority, repo?)
 1. DevSecOps CI/CD pipeline: Jenkins pipeline (SonarQube, cdxgen+depscan SBOM) rebuilt as Docker Compose + GitHub Actions → AWS EC2/ECS.

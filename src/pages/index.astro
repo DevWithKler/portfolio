@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import WorkTimeline from '../components/WorkTimeline.astro';
 import { buildTimeline } from '../lib/timeline';
+import { CV_URL } from '../data/site';
 
 const done = (await getCollection('projects')).filter((p) => p.data.status !== 'planned');
 const events = buildTimeline(done, []);
@@ -24,7 +25,7 @@ const events = buildTimeline(done, []);
         </p>
         <div class="cta">
           <a class="btn primary" href="/projects">View projects</a>
-          <a class="btn" href="/cv.pdf" download>CV ↓</a>
+          <a class="btn" href={CV_URL} target="_blank" rel="noopener">CV ↓</a>
         </div>
       </div>
       <div class="stage" data-hero-stage hidden>

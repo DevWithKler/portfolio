@@ -35,7 +35,7 @@ Body sections: `## Problem`, `## Approach`, `## Outcome`. For an architecture di
 
 ## CV
 
-The CV lives at `public/cv.pdf` and is what the CV links download. Replace the file to update it.
+The CV is not in this repo. It lives in Google Drive and the site links to it through `CV_URL` in `src/data/site.ts`. To update the CV, replace the file in Drive (keep the same file so the link stays valid). Sharing must stay on "Anyone with the link".
 
 ## Contact details
 
