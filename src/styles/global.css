@@ -53,7 +53,7 @@ p { margin: 0 0 1em; }
   width: 100%;
   max-width: var(--max);
   /* nudged left of true center on wide screens */
-  margin: 0 auto 0 max(0px, calc((100vw - var(--max)) / 2 - 64px));
+  margin: 0 auto 0 max(0px, calc((100vw - var(--max)) / 2 - 128px));
   padding: 0 clamp(16px, 5vw, 96px);
 }
 
