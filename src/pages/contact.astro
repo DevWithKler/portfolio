@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+
+// TODO: replace the placeholder values with real contact details.
+const links = [
+  { label: 'Email', value: 'email@example.com', href: 'mailto:email@example.com' },
+  { label: 'GitHub', value: 'github.com/PrabhjotSinghKler', href: 'https://github.com/PrabhjotSinghKler' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/TODO', href: 'https://linkedin.com/in/TODO' },
+];
+---
+
+<Base title="Contact · Prabhjot Singh">
+  <section>
+    <div class="container narrow">
+      <div class="eyebrow">Contact</div>
+      <h1>Let's <span class="gradient-text">talk.</span></h1>
+      <p class="muted">Open to DevOps and cloud roles.</p>
+      <div class="list">
+        {
+          links.map((l) => (
+            <a class="card" href={l.href} rel="noopener">
+              <div class="label">{l.label}</div>
+              <p>{l.value}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .list {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+</style>

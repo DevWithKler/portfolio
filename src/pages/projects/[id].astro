@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/Diagram.astro';
+import { statusLabel } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const diagrams: Record<string, string[]> = {
+  'devsecops-cicd-pipeline': ['Commit', 'GitHub Actions', 'SonarQube + SBOM scan', 'Docker image', 'AWS ECS'],
+  'terraform-ansible-aws': ['Terraform', 'VPC + EC2', 'Ansible roles', 'Apache / MySQL Router / Redis'],
+  'monitoring-prometheus-grafana': ['Exporters', 'Prometheus', 'Alertmanager', 'Grafana'],
+  'reverse-proxy': ['Client', 'IP allowlist', 'Nginx / Apache proxy', 'Backend apps'],
+  'kubernetes-deployment': ['Manifests', 'kind (local)', 'EKS', 'Rolling update'],
+};
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, problem, solution, tools, status, repo } = entry.data;
+const nodes = diagrams[entry.id];
+---
+
+<Base title={`${title} · Prabhjot Singh`} description={problem}>
+  <section>
+    <div class="container narrow">
+      <p><a href="/projects" class="muted">← All projects</a></p>
+      <span class={`badge ${status}`}>{statusLabel(status)}</span>
+      <h1>{title}</h1>
+      <p class="muted lead">{solution}</p>
+      <div class="pills">{tools.map((t) => <span class="pill">{t}</span>)}</div>
+
+      {
+        nodes && (
+          <div class="block">
+            <div class="eyebrow">Architecture</div>
+            <Diagram nodes={nodes} />
+          </div>
+        )
+      }
+
+      <div class="block prose"><Content /></div>
+
+      {
+        repo && (
+          <p>
+            <a class="btn" href={repo} rel="noopener">View repository →</a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .block {
+    margin-top: 32px;
+  }
+  .block .eyebrow {
+    margin-bottom: 10px;
+  }
+  .prose :global(h2) {
+    font-size: 1.2rem;
+    margin-top: 1.6em;
+  }
+  .prose :global(ul) {
+    padding-left: 1.2em;
+  }
+</style>

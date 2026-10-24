@@ -1,0 +1,39 @@
+---
+interface Props {
+  nodes: string[];
+}
+const { nodes } = Astro.props;
+---
+
+<ol class="diagram" aria-label="Architecture flow">
+  {nodes.map((n) => <li>{n}</li>)}
+</ol>
+
+<style>
+  .diagram {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #18181b, var(--bg));
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+  li + li::before {
+    content: '→';
+    color: var(--g2);
+    position: absolute;
+    transform: translateX(-26px);
+  }
+  li + li {
+    margin-left: 32px;
+    position: relative;
+  }
+</style>

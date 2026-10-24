@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { sortProjects, statusLabel, type Status } from '../../lib/projects';
+
+const all = sortProjects(await getCollection('projects'));
+const order: Status[] = ['in-progress', 'planned', 'live'];
+const groups = order
+  .map((s) => ({ status: s, items: all.filter((p) => p.data.status === s) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base title="Projects · Prabhjot Singh">
+  <section>
+    <div class="container">
+      <div class="eyebrow">Projects</div>
+      <h1>Problems I'm <span class="gradient-text">solving.</span></h1>
+      <p class="muted">Each project starts from a real problem. Status shows how far along it is.</p>
+    </div>
+  </section>
+  {
+    groups.map((g) => (
+      <section>
+        <div class="container">
+          <h2>{statusLabel(g.status)}</h2>
+          <div class="grid">
+            {g.items.map((p) => <ProjectCard id={p.id} {...p.data} />)}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
