@@ -1,0 +1,42 @@
+---
+import { statusLabel, type Status } from '../lib/projects';
+
+interface Props {
+  id: string;
+  title: string;
+  problem: string;
+  solution: string;
+  tools: string[];
+  status: Status;
+}
+const { id, title, problem, solution, tools, status } = Astro.props;
+---
+
+<a class="card reveal" href={`/projects/${id}`}>
+  <div class="head">
+    <h3>{title}</h3>
+    <span class={`badge ${status}`}>{statusLabel(status)}</span>
+  </div>
+  <div class="label">Problem</div>
+  <p>{problem}</p>
+  <div class="label">Solution</div>
+  <p>{solution}</p>
+  <div class="pills tools">
+    {tools.map((t) => <span class="pill">{t}</span>)}
+  </div>
+</a>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tools {
+    margin-top: 14px;
+  }
+  p {
+    font-size: 0.92rem;
+  }
+</style>

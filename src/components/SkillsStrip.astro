@@ -1,0 +1,32 @@
+---
+import { skillGroups } from '../data/skills';
+---
+
+<div class="groups">
+  {
+    skillGroups.map((g) => (
+      <div class="group reveal">
+        <div class="eyebrow">{g.name}</div>
+        <div class="pills">
+          {g.items.map((s) => <span class={s.learning ? 'pill learning' : 'pill'}>{s.name}</span>)}
+        </div>
+      </div>
+    ))
+  }
+</div>
+<p class="muted legend"><span class="pill learning">dashed</span> = currently learning</p>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .group .eyebrow {
+    margin-bottom: 8px;
+  }
+  .legend {
+    margin-top: 20px;
+    font-size: 0.85rem;
+  }
+</style>

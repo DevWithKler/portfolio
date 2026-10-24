@@ -1,7 +1,64 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import RotatingWord from '../components/RotatingWord.astro';
+import SkillsStrip from '../components/SkillsStrip.astro';
+import { sortProjects } from '../lib/projects';
+
+const featured = sortProjects(await getCollection('projects')).slice(0, 3);
 ---
 
 <Base title="Prabhjot Singh · DevOps Engineer">
-  <div class="container"><h1>Home (placeholder)</h1></div>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">DevOps Engineer</div>
+      <h1>
+        I make deploys <RotatingWord words={['boring', 'secure', 'automated']} /><br />
+        and infra <span class="gradient-text">repeatable.</span>
+      </h1>
+      <p class="lead muted">
+        I'm Prabhjot Singh. For the past 8 months I've run CI/CD, monitoring and server automation for a bank's
+        on-prem systems. Now I'm rebuilding that work on AWS, in public, one problem at a time.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="/projects">View projects</a>
+        <a class="btn" href="/cv.pdf" download>CV ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Featured projects</h2>
+      <div class="grid">
+        {featured.map((p) => <ProjectCard id={p.id} {...p.data} />)}
+      </div>
+      <p><a href="/projects">All projects →</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Skills</h2>
+      <SkillsStrip />
+    </div>
+  </section>
 </Base>
+
+<style>
+  .hero {
+    padding-top: 96px;
+  }
+  .lead {
+    max-width: 60ch;
+    font-size: 1.1rem;
+    margin-top: 20px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>

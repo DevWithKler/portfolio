@@ -1,0 +1,38 @@
+---
+interface Props {
+  words: string[];
+}
+const { words } = Astro.props;
+---
+
+<span class="rotating gradient-text" data-words={JSON.stringify(words)} aria-label={words[0]}>{words[0]}</span>
+
+<style>
+  .rotating {
+    display: inline-block;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .rotating.out {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+</style>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.rotating');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce) {
+    const words: string[] = JSON.parse(el.dataset.words ?? '[]');
+    let i = 0;
+    if (words.length > 1) {
+      setInterval(() => {
+        el.classList.add('out');
+        setTimeout(() => {
+          i = (i + 1) % words.length;
+          el.textContent = words[i];
+          el.classList.remove('out');
+        }, 300);
+      }, 2500);
+    }
+  }
+</script>
