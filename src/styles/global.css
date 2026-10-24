@@ -52,7 +52,8 @@ p { margin: 0 0 1em; }
 .container {
   width: 100%;
   max-width: var(--max);
-  margin: 0 auto;
+  /* nudged left of true center on wide screens */
+  margin: 0 auto 0 max(0px, calc((100vw - var(--max)) / 2 - 64px));
   padding: 0 clamp(16px, 5vw, 96px);
 }
 
