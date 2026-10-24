@@ -9,6 +9,7 @@
   --g3: #34d399;
   --radius: 14px;
   --max: 2200px;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 *,

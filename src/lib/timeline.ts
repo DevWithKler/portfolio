@@ -11,6 +11,9 @@ export interface TimelineEvent {
   kind: TimelineKind;
   status?: Status;
   href?: string;
+  /** One-line outcome and the first few tools, shown on the card. */
+  summary?: string;
+  tools?: string[];
 }
 
 /** Events in date order; planned projects come last, by priority. */
@@ -25,6 +28,8 @@ export function buildTimeline(projects: Project[], career: TimelineEvent[]): Tim
     kind: 'project',
     status: p.data.status,
     href: `/projects/${p.id}`,
+    summary: p.data.solution,
+    tools: p.data.tools.slice(0, 3),
   });
   const dated = [
     ...career.map((event) => ({ event, priority: 0 })),

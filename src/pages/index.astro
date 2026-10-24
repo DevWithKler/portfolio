@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import WorkTimeline from '../components/WorkTimeline.astro';
+import Closing from '../components/Closing.astro';
 import { buildTimeline } from '../lib/timeline';
-import { CV_URL } from '../data/site';
 
 const done = (await getCollection('projects')).filter((p) => p.data.status !== 'planned');
 const events = buildTimeline(done, []);
@@ -20,12 +20,11 @@ const events = buildTimeline(done, []);
           <span data-type>shipped </span><span class="gradient-text" data-type>securely.</span>
         </h1>
         <p class="lead muted">
-          I'm Prabhjot Singh, a DevOps engineer at Hong Leong Bank. I build DevSecOps pipelines and cloud
-          infrastructure, taking what I run on-prem to AWS.
+          I'm Prabhjot Singh, a DevOps engineer at Hong Leong Bank. I learned DevSecOps on-prem, and I'm now
+          building the cloud stack on AWS, with forward deployed engineering as the longer-term goal.
         </p>
         <div class="cta">
           <a class="btn primary" href="/projects">View projects</a>
-          <a class="btn" href={CV_URL} target="_blank" rel="noopener">CV ↓</a>
         </div>
       </div>
       <div class="stage" data-hero-stage hidden>
@@ -39,7 +38,7 @@ const events = buildTimeline(done, []);
       <div class="center head">
         <div class="eyebrow">Projects</div>
         <h2>What I've <span class="gradient-text">built.</span></h2>
-        <p class="muted">Finished and in-progress projects, in order.</p>
+        <p class="muted">Open one for the problem, the approach and the repo.</p>
       </div>
       <Timeline events={events} />
     </div>
@@ -50,11 +49,12 @@ const events = buildTimeline(done, []);
       <div class="center head">
         <div class="eyebrow">Work</div>
         <h2>Where I've <span class="gradient-text">worked.</span></h2>
-        <p class="muted">Employers, roles and how long I was there.</p>
+        <p class="muted">On-prem banking DevOps since Dec 2025, after a software engineering internship.</p>
       </div>
       <WorkTimeline />
     </div>
   </section>
+  <Closing />
 </Base>
 
 <script>

@@ -1,116 +1,117 @@
 ---
-import { spanPercent, workDuration, workEvents } from '../lib/work';
+import { workDuration, workEvents } from '../lib/work';
 
 const now = new Date();
-const nowYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-const axisStart = `${Math.min(...workEvents.map((e) => Number(e.start.slice(0, 4))))}-01`;
-const axisEnd = `${now.getFullYear()}-12`;
-const total = Number(axisEnd.slice(0, 4)) - Number(axisStart.slice(0, 4)) + 1;
-const years = Array.from({ length: total }, (_, i) => Number(axisStart.slice(0, 4)) + i);
-const bars = workEvents.map((e) => ({
-  e,
-  ...spanPercent(e.start, e.end ?? nowYm, axisStart, axisEnd),
-  duration: workDuration(e, now),
-}));
-const todayLeft = spanPercent(nowYm, nowYm, axisStart, axisEnd);
+// Oldest first, to read in the same direction as the project timeline.
+const stints = [...workEvents]
+  .sort((a, b) => a.start.localeCompare(b.start))
+  .map((e) => ({ e, duration: workDuration(e, now), current: e.end === null }));
 ---
 
-<div class="work">
-  <div class="axis" aria-hidden="true">
-    {years.map((y, i) => <span class="year" style={`left:${(i / total) * 100}%`}>{y}</span>)}
-    <div class="lane">
-      {
-        bars.map(({ e, left, width }) => (
-          <div class={`bar ${e.end === null ? 'current' : ''}`} style={`left:${left}%;width:${width}%`} title={`${e.company}, ${e.period}`} />
-        ))
-      }
-      <div class="today" style={`left:${todayLeft.left + todayLeft.width}%`}><span>today</span></div>
-    </div>
-  </div>
-
-  <div class="cards">
-    {
-      bars.map(({ e, duration }) => (
+<ol class="path" aria-label="Work history, oldest first">
+  {
+    stints.map(({ e, duration, current }) => (
+      <li class={`stint ${current ? 'current' : ''}`}>
+        <div class="when">
+          <span class="dur">{duration}</span>
+          <span class="period">{e.period}</span>
+        </div>
+        <span class="node" aria-hidden="true" />
         <article class="card">
           <div class="top">
             <span class="type">{e.type}</span>
-            <span class="badge">{duration}</span>
+            {current && <span class="badge live">Current</span>}
           </div>
           <h3>{e.company}</h3>
           <div class="role">{e.role}</div>
-          <div class="period">{e.period}</div>
           <p>{e.summary}</p>
         </article>
-      ))
-    }
-  </div>
-</div>
+      </li>
+    ))
+  }
+</ol>
 
 <style>
-  .work {
-    display: grid;
-    gap: 32px;
+  .path {
+    --rail: 30px;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 960px;
   }
-  .axis {
+  .stint {
     position: relative;
-    padding-top: 28px;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-areas:
+      'node when'
+      'node card';
+    column-gap: 16px;
+    padding-bottom: 36px;
   }
-  .year {
+  .stint:last-child {
+    padding-bottom: 0;
+  }
+  /* the tenure itself: solid for the span worked */
+  .stint::before {
+    content: '';
     position: absolute;
-    top: 0;
-    font-size: 0.8rem;
+    left: calc(var(--rail) / 2 - 1px);
+    top: 14px;
+    bottom: 0;
+    width: 2px;
+    background: #3f3f46;
+  }
+  .stint:not(:last-child)::before {
+    bottom: 36px;
+  }
+  .stint.current::before {
+    background: linear-gradient(180deg, var(--g2), var(--g3));
+  }
+  /* what came before the next stint: dashed, nothing claimed */
+  .stint:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) / 2 - 1px);
+    bottom: 0;
+    height: 36px;
+    border-left: 2px dashed #3f3f46;
+  }
+  .when {
+    grid-area: when;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-bottom: 10px;
+  }
+  .dur {
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .period {
     color: var(--muted);
-    padding-left: 8px;
-    border-left: 1px solid var(--border);
-    height: 100px;
+    font-size: 0.9rem;
   }
-  .lane {
+  .node {
+    grid-area: node;
     position: relative;
-    height: 44px;
-    border-radius: 99px;
-    background: #111113;
-    border: 1px solid var(--border);
-    margin-top: 8px;
+    justify-self: center;
+    margin-top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid #52525b;
+    z-index: 1;
   }
-  .bar {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    min-width: 14px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, var(--g1), var(--g2));
+  .current .node {
+    border-color: var(--g3);
   }
-  .bar.current {
-    background: linear-gradient(90deg, var(--g2), var(--g3));
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
-  }
-  .today {
-    position: absolute;
-    top: -8px;
-    bottom: -8px;
-    width: 0;
-    border-left: 1px dashed var(--g3);
-  }
-  .today span {
-    position: absolute;
-    bottom: -22px;
-    left: 0;
-    transform: translateX(-100%);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--g3);
-    padding-right: 6px;
-  }
-  .cards {
-    display: grid;
-    gap: 16px;
-    margin-top: 12px;
-  }
-  @media (min-width: 600px) {
-    .cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .card {
+    grid-area: card;
   }
   .top {
     display: flex;
@@ -119,25 +120,58 @@ const todayLeft = spanPercent(nowYm, nowYm, axisStart, axisEnd);
     margin-bottom: 8px;
   }
   .type {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
   }
-  .badge {
-    color: var(--g3);
-    border-color: var(--g3);
-  }
   .role {
-    color: var(--text);
-  }
-  .period {
-    color: var(--muted);
-    font-size: 0.9rem;
     margin-bottom: 10px;
   }
   p {
     font-size: 0.95rem;
     color: var(--muted);
+    max-width: 62ch;
+  }
+  @media (min-width: 760px) {
+    .path {
+      --rail: 36px;
+    }
+    .stint {
+      grid-template-columns: 11rem var(--rail) minmax(0, 1fr);
+      grid-template-areas: 'when node card';
+      column-gap: 20px;
+    }
+    .stint::before,
+    .stint:not(:last-child)::after {
+      left: calc(11rem + 20px + var(--rail) / 2 - 1px);
+    }
+    .when {
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 2px;
+      margin: 2px 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .current .node::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--g3);
+      animation: now-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes now-ring {
+      from {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      to {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
   }
 </style>

@@ -1,0 +1,41 @@
+---
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/site';
+---
+
+<section class="closing">
+  <div class="container center">
+    <h2>Open to DevOps and DevSecOps roles.</h2>
+    <p class="muted lead">On-prem DevSecOps by day, AWS in progress, forward deployed engineering later. Email is the fastest way to reach me.</p>
+    <div class="cta">
+      <a class="btn primary" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="btn" href={GITHUB_URL} rel="noopener">GitHub</a>
+      <a class="btn" href={LINKEDIN_URL} rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    border-top: 1px solid var(--border);
+  }
+  h2 {
+    max-width: 22ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+  }
+  .lead {
+    max-width: 52ch;
+    margin: 0 auto;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn.primary {
+    overflow-wrap: anywhere;
+  }
+</style>

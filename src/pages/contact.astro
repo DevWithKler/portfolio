@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/site';
 
 const links = [
-  { label: 'Email', value: 'prabhjotkler21@gmail.com', href: 'mailto:prabhjotkler21@gmail.com' },
-  { label: 'GitHub', value: 'github.com/PrabhjotSinghKler', href: 'https://github.com/PrabhjotSinghKler' },
-  { label: 'LinkedIn', value: 'linkedin.com/in/prabhjot-singh-5a52a72b8', href: 'https://www.linkedin.com/in/prabhjot-singh-5a52a72b8/' },
+  { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: 'GitHub', value: GITHUB_URL.replace('https://', ''), href: GITHUB_URL },
+  { label: 'LinkedIn', value: 'linkedin.com/in/prabhjot-singh-5a52a72b8', href: LINKEDIN_URL },
 ];
 ---
 
