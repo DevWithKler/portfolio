@@ -8,7 +8,7 @@
   --g2: #22d3ee;
   --g3: #34d399;
   --radius: 14px;
-  --max: 1040px;
+  --max: 1280px;
 }
 
 *,
@@ -52,7 +52,7 @@ p { margin: 0 0 1em; }
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 clamp(16px, 4vw, 48px);
 }
 
 section {
@@ -141,7 +141,7 @@ a.card:hover { border-color: var(--g2); }
 .grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
 .badge {

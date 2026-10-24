@@ -11,7 +11,8 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
 
 <Base title="Prabhjot Singh · DevOps Engineer">
   <section class="hero">
-    <div class="container">
+    <div class="container hero-grid">
+      <div>
       <div class="eyebrow">DevOps Engineer</div>
       <h1>
         I make deploys <RotatingWord words={['boring', 'secure', 'automated']} /><br />
@@ -25,6 +26,15 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
         <a class="btn primary" href="/projects">View projects</a>
         <a class="btn" href="/cv.pdf" download>CV ↓</a>
       </div>
+      </div>
+      <aside class="card now" aria-label="Currently">
+        <div class="label">Background</div>
+        <p>On-prem DevOps: CI/CD, Ansible, monitoring, RHEL servers</p>
+        <div class="label">Now building</div>
+        <p>5 AWS and container projects, all in public</p>
+        <div class="label">Target</div>
+        <p>AWS: EC2, VPC, IAM, S3, Route 53</p>
+      </aside>
     </div>
   </section>
 
@@ -49,6 +59,21 @@ const featured = sortProjects(await getCollection('projects')).slice(0, 3);
 <style>
   .hero {
     padding-top: 96px;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .now {
+    max-width: 420px;
+    justify-self: end;
+    width: 100%;
   }
   .lead {
     max-width: 60ch;
