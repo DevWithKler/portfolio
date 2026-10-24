@@ -9,7 +9,7 @@ priority: 5
 
 ## Problem
 
-My team is training on Red Hat OpenShift, but I have no hands-on OpenShift production experience. Kubernetes is the shared foundation, so I will learn it directly by deploying something real.
+I'm in training on Red Hat OpenShift, but I have no hands-on OpenShift production experience. Kubernetes is the shared foundation, so I will learn it directly by deploying something real.
 
 ## Approach
 

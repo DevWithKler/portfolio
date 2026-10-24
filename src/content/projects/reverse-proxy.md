@@ -1,6 +1,6 @@
 ---
 title: Dockerized Reverse Proxy with IP Whitelisting
-problem: Internal apps were reachable more widely than needed, and proxy rules were edited by hand on servers.
+problem: Proxy config edited by hand on servers is hard to review, repeat or roll back, and access to apps should be limited to known IPs.
 solution: Package an Nginx or Apache reverse proxy in Docker with config in version control and an IP allowlist in front of each app.
 tools: [Nginx, Apache, Docker, Docker Compose]
 status: planned
@@ -9,7 +9,7 @@ priority: 4
 
 ## Problem
 
-I manage Apache forward and reverse proxies at work. Rules change often, and the config should be reviewable and reproducible rather than edited live.
+I work with Apache forward and reverse proxies at work. The goal here is config that is reviewable and reproducible.
 
 ## Approach
 

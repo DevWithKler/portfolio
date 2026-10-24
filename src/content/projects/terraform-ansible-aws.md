@@ -1,6 +1,6 @@
 ---
 title: AWS Infrastructure with Terraform and Ansible
-problem: Servers were set up by hand, so environments drifted and rebuilding one took hours.
+problem: Server setup is only repeatable if the infrastructure underneath it is code too.
 solution: Terraform provisions the network and servers on AWS. Ansible roles then configure the web, database router and cache layers the same way every time.
 tools: [Terraform, Ansible, AWS VPC, EC2, Security Groups, Apache, MySQL Router, Redis]
 status: planned
@@ -9,7 +9,7 @@ priority: 2
 
 ## Problem
 
-On-prem, I install and configure Apache, MySQL Router and Redis by hand and with playbooks. Moving to AWS means the infrastructure underneath should be code too.
+On-prem, I set up Apache, MySQL Router and Redis servers. Moving to AWS means the infrastructure underneath should be code too.
 
 ## Approach
 

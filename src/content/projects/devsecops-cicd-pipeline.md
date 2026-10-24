@@ -1,6 +1,6 @@
 ---
 title: DevSecOps CI/CD Pipeline
-problem: Deployments were gated by a slow, server-bound Jenkins pipeline, and security checks lived outside the delivery flow.
+problem: Pipeline work done at an employer is private, so it can't be shown or reproduced outside that environment.
 solution: Rebuild the pipeline as containers with GitHub Actions. Run code and dependency scans on every commit, then ship to AWS ECS.
 tools: [GitHub Actions, Jenkins, SonarQube, cdxgen, dep-scan, Docker, AWS ECS, EC2]
 status: planned
@@ -9,7 +9,7 @@ priority: 1
 
 ## Problem
 
-At work I run a Jenkins pipeline: Artifactory pull, build, SonarQube and SBOM scans (cdxgen + dep-scan), then deploy. It works, but it is tied to specific servers and nobody outside the team can see it. I want a version anyone can read and reproduce.
+At work I run a Jenkins pipeline: Artifactory, build, SonarQube and Fortify scans, SBOM scanning (cdxgen + dep-scan), then deploy. That work is private. I want a public version anyone can read and reproduce.
 
 ## Approach
 
