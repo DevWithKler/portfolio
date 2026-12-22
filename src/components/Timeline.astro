@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { statusLabel } from '../lib/projects';
 import type { TimelineEvent } from '../lib/timeline';
 
@@ -20,7 +21,7 @@ const done = events.filter((e) => e.status !== 'planned').length;
       {
         events.map((e, i) => (
           <li class={`ev ${e.kind} ${i % 2 ? 'down' : 'up'} ${e.status === 'planned' ? 'future' : ''}`} data-now={i === done - 1 ? '' : undefined}>
-            <a class="ev-card" href={e.href}>
+            <a class="ev-card" href={url(e.href ?? '')}>
               <span class="ev-top">
                 <span class="ev-kind">{kindLabel[e.kind]}</span>
                 {e.status && <span class={`badge ${e.status}`}>{statusLabel(e.status)}</span>}

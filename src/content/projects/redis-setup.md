@@ -21,7 +21,7 @@ At work, a Redis install with replicas and Sentinel followed a manual runbook. E
 </figure>
 
 <figure>
-<img src="/projects/redis-setup/health-check.png" alt="Terminal output of the playbook's health check: 24 checks across three nodes, all OK, covering ports, services, replication, Sentinel quorum and a read/write test, followed by a play recap with no failures." width="1440" height="900" loading="lazy">
+<img src="/portfolio/projects/redis-setup/health-check.png" alt="Terminal output of the playbook's health check: 24 checks across three nodes, all OK, covering ports, services, replication, Sentinel quorum and a read/write test, followed by a play recap with no failures." width="1440" height="900" loading="lazy">
 <figcaption>The health check at the end of a run in the Docker test lab: every check on every node passes.</figcaption>
 </figure>
 

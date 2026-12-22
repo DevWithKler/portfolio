@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { CV_URL } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -11,13 +12,13 @@ const links = [
 
 <header class="nav">
   <div class="container">
-    <a class="logo" href="/">PS.</a>
+    <a class="logo" href={url('/')}>PS.</a>
     <nav aria-label="Main">
       <ul>
         {
           links.map((l) => (
             <li>
-              <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+              <a href={url(l.href)} aria-current={path.startsWith(url(l.href)) ? 'page' : undefined}>
                 {l.label}
               </a>
             </li>
