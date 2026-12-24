@@ -2,19 +2,19 @@
 import { url } from '../lib/url';
 import { statusLabel } from '../lib/projects';
 import type { TimelineEvent } from '../lib/timeline';
+import Icon from './Icon.astro';
 
 interface Props {
   events: TimelineEvent[];
 }
 const { events } = Astro.props;
-const kindLabel = { education: 'Education', work: 'Work', project: 'Project' } as const;
 const done = events.filter((e) => e.status !== 'planned').length;
 ---
 
 <div class="tl-wrap">
   <div class="tl-controls">
-    <button type="button" data-tl="prev" aria-label="Scroll timeline back">←</button>
-    <button type="button" data-tl="next" aria-label="Scroll timeline forward">→</button>
+    <button type="button" data-tl="prev" aria-label="Scroll timeline back"><Icon name="arrow-left" size={18} /></button>
+    <button type="button" data-tl="next" aria-label="Scroll timeline forward"><Icon name="arrow-right" size={18} /></button>
   </div>
   <div class="tl-scroll" tabindex="0" role="region" aria-label="Career and project timeline">
     <ol class="tl" style={`--n:${events.length};--done:${done}`}>
@@ -22,10 +22,11 @@ const done = events.filter((e) => e.status !== 'planned').length;
         events.map((e, i) => (
           <li class={`ev ${e.kind} ${i % 2 ? 'down' : 'up'} ${e.status === 'planned' ? 'future' : ''}`} data-now={i === done - 1 ? '' : undefined}>
             <a class="ev-card" href={url(e.href ?? '')}>
-              <span class="ev-top">
-                <span class="ev-kind">{kindLabel[e.kind]}</span>
-                {e.status && <span class={`badge ${e.status}`}>{statusLabel(e.status)}</span>}
-              </span>
+              {e.status && (
+                <span class="ev-top">
+                  <span class={`badge ${e.status}`}>{statusLabel(e.status)}</span>
+                </span>
+              )}
               <strong>{e.label}</strong>
               <span class="ev-when">{e.period}</span>
               {e.summary && <span class="ev-sum">{e.summary}</span>}
@@ -61,20 +62,24 @@ const done = events.filter((e) => e.status !== 'planned').length;
     border-radius: 99px;
     width: 40px;
     height: 40px;
-    font-size: 1.1rem;
+    display: inline-grid;
+    place-items: center;
     cursor: pointer;
   }
   .tl-controls button:hover {
     border-color: var(--g2);
   }
   .tl-scroll {
+    --fade: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     overflow-x: auto;
     padding: 8px 0 16px;
     scrollbar-width: thin;
     scrollbar-color: #3f3f46 transparent;
   }
   .tl {
-    --w: 250px;
+    --w: 150px;
     --h: 680px;
     list-style: none;
     margin: 0;
@@ -115,11 +120,8 @@ const done = events.filter((e) => e.status !== 'planned').length;
     border-radius: 50%;
     background: var(--bg);
     border: 3px solid var(--g2);
-    box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
     z-index: 1;
   }
-  .ev.education .dot { border-color: var(--g1); box-shadow: 0 0 14px rgba(129, 140, 248, 0.5); }
-  .ev.project .dot { border-color: var(--g3); box-shadow: 0 0 14px rgba(52, 211, 153, 0.5); }
   .ev.future .dot { border-style: dashed; border-color: #71717a; box-shadow: none; }
   .ev::before {
     content: '';
@@ -132,8 +134,11 @@ const done = events.filter((e) => e.status !== 'planned').length;
   .ev.down::before { top: 50%; height: 44px; }
   .ev-card {
     position: absolute;
-    left: 14px;
-    right: 14px;
+    /* Cards alternate above and below the line, so each may span about two columns. */
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(200% - 24px);
+    max-width: 300px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -142,7 +147,16 @@ const done = events.filter((e) => e.status !== 'planned').length;
     border-radius: var(--radius);
     background: linear-gradient(180deg, #18181b, var(--bg));
     text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.2s;
+  }
+  .ev:first-child .ev-card {
+    left: 0;
+    transform: none;
+  }
+  .ev:last-child .ev-card {
+    left: auto;
+    right: 0;
+    transform: none;
   }
   .ev.up .ev-card { bottom: calc(50% + 44px); }
   .ev.down .ev-card { top: calc(50% + 44px); }
@@ -150,18 +164,12 @@ const done = events.filter((e) => e.status !== 'planned').length;
   .ev.future .ev-card { border-style: dashed; opacity: 0.8; }
   .ev-top {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     gap: 8px;
   }
   .ev-top :global(.badge) {
     white-space: nowrap;
-  }
-  .ev-kind {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
   }
   .ev-when {
     font-size: 0.85rem;
@@ -180,8 +188,7 @@ const done = events.filter((e) => e.status !== 'planned').length;
     margin-top: 4px;
   }
   .ev-tools .pill {
-    font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     padding: 1px 8px;
   }
   strong {
@@ -204,7 +211,7 @@ const done = events.filter((e) => e.status !== 'planned').length;
     .tl::after { height: calc(100% * var(--done) / var(--n)); background: linear-gradient(180deg, var(--g1), var(--g2), var(--g3)); }
     .ev { height: auto; margin-bottom: 16px; }
     .ev::before { display: none; }
-    .ev-card, .ev.up .ev-card, .ev.down .ev-card { position: static; }
+    .ev-card, .ev.up .ev-card, .ev.down .ev-card, .ev:first-child .ev-card, .ev:last-child .ev-card { position: static; width: auto; max-width: none; transform: none; }
     .dot { left: -28px; top: 20px; transform: none; }
   }
 </style>
@@ -224,6 +231,7 @@ const done = events.filter((e) => e.status !== 'planned').length;
     const update = () => {
       const overflow = scroller.scrollWidth > scroller.clientWidth + 1;
       if (controls) controls.hidden = !overflow;
+      scroller.style.setProperty('--fade', overflow ? '48px' : '0px');
       if (overflow && now && !centred) {
         scroller.scrollLeft = Math.max(0, now.offsetLeft - scroller.clientWidth * 0.55);
         centred = true;

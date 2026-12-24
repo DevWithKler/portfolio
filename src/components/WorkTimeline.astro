@@ -19,11 +19,10 @@ const stints = [...workEvents]
         <span class="node" aria-hidden="true" />
         <article class="card">
           <div class="top">
-            <span class="type">{e.type}</span>
+            <h3>{e.company}</h3>
             {current && <span class="badge live">Current</span>}
           </div>
-          <h3>{e.company}</h3>
-          <div class="role">{e.role}</div>
+          <div class="role">{e.role} <span class="muted">· {e.type}</span></div>
           <p>{e.summary}</p>
         </article>
       </li>
@@ -86,7 +85,8 @@ const stints = [...workEvents]
     margin-bottom: 10px;
   }
   .dur {
-    font-family: var(--mono);
+    font-family: var(--display);
+    font-variant-numeric: tabular-nums;
     font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -117,13 +117,11 @@ const stints = [...workEvents]
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    gap: 12px;
+    margin-bottom: 4px;
   }
-  .type {
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .top h3 {
+    margin: 0;
   }
   .role {
     margin-bottom: 10px;

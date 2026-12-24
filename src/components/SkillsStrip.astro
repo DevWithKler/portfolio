@@ -8,7 +8,7 @@ const anyLearning = skillGroups.some((g) => g.items.some((s) => s.learning));
   {
     skillGroups.map((g) => (
       <div class="group reveal">
-        <div class="eyebrow">{g.name}</div>
+        <h3>{g.name}</h3>
         <div class="pills">
           {g.items.map((s) => <span class={s.learning ? 'pill learning' : 'pill'}>{s.name}</span>)}
         </div>
@@ -24,8 +24,11 @@ const anyLearning = skillGroups.some((g) => g.items.some((s) => s.learning));
     gap: 20px;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
-  .group .eyebrow {
-    margin-bottom: 8px;
+  .group h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
   }
   .legend {
     margin-top: 20px;

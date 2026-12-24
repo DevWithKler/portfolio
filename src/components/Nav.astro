@@ -1,6 +1,7 @@
 ---
 import { url } from '../lib/url';
 import { CV_URL } from '../data/site';
+import Icon from './Icon.astro';
 
 const path = Astro.url.pathname;
 const links = [
@@ -24,7 +25,7 @@ const links = [
             </li>
           ))
         }
-        <li><a class="cv" href={CV_URL} target="_blank" rel="noopener">CV ↓</a></li>
+        <li><a class="cv" href={CV_URL} target="_blank" rel="noopener">CV <Icon name="arrow-up-right" size={14} /></a></li>
       </ul>
     </nav>
   </div>

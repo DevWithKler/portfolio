@@ -5,6 +5,9 @@ import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import WorkTimeline from '../components/WorkTimeline.astro';
 import Closing from '../components/Closing.astro';
+import PipelineRun from '../components/PipelineRun.astro';
+import Icon from '../components/Icon.astro';
+import { CV_URL, EMAIL } from '../data/site';
 import { buildTimeline } from '../lib/timeline';
 
 const done = (await getCollection('projects')).filter((p) => p.data.status !== 'planned');
@@ -15,30 +18,27 @@ const events = buildTimeline(done, []);
   <section class="hero">
     <div class="container hero-grid">
       <div class="copy">
-        <div class="eyebrow">DevOps Engineer</div>
-        <h1 data-hero-title>
-          <span data-type>From </span><span class="gradient-text" data-type>commit</span><span data-type> to </span><span class="gradient-text" data-type>cloud,</span><br />
-          <span data-type>shipped </span><span class="gradient-text" data-type>securely.</span>
+        <h1>
+          <span class="line"><span class="key" data-light="automate" data-lit="true">Automate</span> the work.</span>
+          <span class="line"><span class="key scale" data-light="scale" data-lit="true">Scale</span> the system.</span>
         </h1>
-        <p class="lead muted">
-          I'm Prabhjot Singh, a DevOps engineer at Hong Leong Bank. I learned DevSecOps on-prem, and I'm now
-          building the cloud stack on AWS, with forward deployed engineering as the longer-term goal.
+        <p class="lead">
+          I'm Prabhjot Singh, a DevOps engineer building secure, automated delivery pipelines, on-prem and on AWS.
         </p>
         <div class="cta">
-          <a class="btn primary" href={url('/projects')}>View projects</a>
+          <a class="btn primary" href={url('/projects')}>View projects <Icon name="arrow-right" /></a>
+          <a class="btn" href={CV_URL} target="_blank" rel="noopener">CV <Icon name="arrow-up-right" /></a>
+          <a class="btn" href={`mailto:${EMAIL}`}>Email me <Icon name="mail" /></a>
         </div>
       </div>
-      <div class="stage" data-hero-stage hidden>
-        <canvas aria-hidden="true"></canvas>
-      </div>
+      <PipelineRun />
     </div>
   </section>
 
   <section>
     <div class="container">
       <div class="center head">
-        <div class="eyebrow">Projects</div>
-        <h2>What I've <span class="gradient-text">built.</span></h2>
+        <h2>What I've built</h2>
         <p class="muted">Open one for the problem, the approach and the repo.</p>
       </div>
       <Timeline events={events} />
@@ -48,8 +48,7 @@ const events = buildTimeline(done, []);
   <section>
     <div class="container">
       <div class="center head">
-        <div class="eyebrow">Work</div>
-        <h2>Where I've <span class="gradient-text">worked.</span></h2>
+        <h2>Where I've worked</h2>
         <p class="muted">On-prem banking DevOps since Dec 2025, after a software engineering internship.</p>
       </div>
       <WorkTimeline />
@@ -58,75 +57,80 @@ const events = buildTimeline(done, []);
   <Closing />
 </Base>
 
-<script>
-  import { initHero } from '../scripts/hero';
-  void initHero();
-</script>
 
 <style>
   .hero {
-    padding-top: clamp(32px, 4vw, 72px);
+    padding-top: clamp(40px, 6vw, 112px);
   }
   .hero-grid {
     display: grid;
-    gap: 24px;
+    gap: clamp(32px, 4vw, 72px);
     align-items: center;
   }
-  @media (min-width: 760px) {
+  @media (min-width: 900px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     }
   }
+  .copy {
+    container-type: inline-size;
+  }
+  h1 {
+    /* Sized to the column so each sentence always holds one line. */
+    font-size: clamp(2.3rem, 10.6cqi, 5.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    margin-bottom: 0;
+  }
+  h1 .line {
+    display: block;
+    white-space: nowrap;
+  }
+  /* The key words light up as the pipeline runs: Automate when it starts, Scale when the deploy lands. */
+  .key {
+    position: relative;
+    color: #52525b;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .key::after {
+    content: '';
+    position: absolute;
+    left: 0.02em;
+    right: 0.06em;
+    bottom: 0.02em;
+    height: 0.06em;
+    border-radius: 99px;
+    background: var(--g2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .key.scale::after {
+    background: var(--g3);
+  }
+  .key[data-lit='true'] {
+    color: var(--text);
+  }
+  .key[data-lit='true']::after {
+    transform: scaleX(1);
+  }
   .lead {
-    max-width: 52ch;
-    font-size: 1.2rem;
-    margin-top: 20px;
+    max-width: 40ch;
+    font-size: 1.15rem;
+    color: #b4b4bc;
+    margin-top: 24px;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
-  .stage {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    cursor: pointer;
-    background: radial-gradient(60% 60% at 55% 55%, rgba(99, 102, 241, 0.22), transparent 70%);
-  }
-  .stage[hidden] {
-    display: none;
-  }
-  .stage canvas {
-    -webkit-mask-image: radial-gradient(closest-side at 50% 52%, #000 72%, transparent 100%);
-    mask-image: radial-gradient(closest-side at 50% 52%, #000 72%, transparent 100%);
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
+    gap: 10px;
+    margin-top: 32px;
   }
   .head {
-    margin-bottom: 24px;
+    margin-bottom: 32px;
   }
-  :global(.caret) {
-    display: inline-block;
-    width: 0.08em;
-    height: 0.9em;
-    margin-left: 0.06em;
-    background: var(--g2);
-    vertical-align: -0.08em;
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.caret) {
-      animation: none;
-    }
+  .head p {
+    margin: 0 auto;
+    max-width: 56ch;
   }
 </style>

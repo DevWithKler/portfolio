@@ -1,0 +1,357 @@
+---
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+import { STAGES, formatDuration, totalSeconds } from '../lib/pipeline';
+
+const total = totalSeconds(STAGES);
+const tail = STAGES.flatMap((s) => [s.cmd, s.out]).slice(-4);
+---
+
+<figure class="run" data-run aria-label="Illustrative run of a DevSecOps pipeline">
+  <header class="run-head">
+    <span class="run-name">
+      <span class="run-dot" data-run-dot data-state="passed"></span>
+      <strong>devsecops-cicd-pipeline</strong>
+      <span class="data muted">main · #148</span>
+    </span>
+    <span class="data run-meta"><span data-run-status>Passed in</span> <span data-run-elapsed>{formatDuration(total)}</span></span>
+  </header>
+  <div class="run-bar" aria-hidden="true"><span data-run-bar></span></div>
+
+  <ol class="stages">
+    {
+      STAGES.map((s) => (
+        <li class="stage" data-stage data-state="passed">
+          <span class="st-icon" aria-hidden="true">
+            <svg class="i-queued" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" /></svg>
+            <svg class="i-running" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 7 7" /></svg>
+            <svg class="i-passed" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" /><path d="M6.8 10.2l2.2 2.2 4.2-4.6" /></svg>
+          </span>
+          <span class="st-name">
+            {s.name}
+            {s.instances && (
+              <span class="pips" title={`${s.instances} instances`}>
+                {Array.from({ length: s.instances }, () => <i />)}
+              </span>
+            )}
+          </span>
+          <span class="st-tool">{s.tool}</span>
+          <span class="st-time data" data-time={formatDuration(s.seconds)}>{formatDuration(s.seconds)}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="log data" aria-hidden="true" data-log>
+    {tail.map((line) => <div class={line.startsWith('$') ? 'cmd' : 'out'}>{line}</div>)}
+  </div>
+
+  <figcaption class="run-foot">
+    <span>
+      Illustrative run, modelled on my
+      <a href={url('/projects/devsecops-cicd-pipeline')}>DevSecOps CI/CD pipeline</a> project.
+    </span>
+    <button type="button" class="replay" data-run-replay hidden>
+      <Icon name="replay" size={14} />
+      Re-run
+    </button>
+  </figcaption>
+</figure>
+
+<style>
+  .run {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #131316, #0b0b0d);
+    overflow: hidden;
+    font-size: 0.9rem;
+  }
+  .data {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .run-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+  }
+  .run-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .run-name strong {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .run-meta {
+    color: var(--muted);
+  }
+  .run-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--g3);
+    flex: none;
+  }
+  .run-dot[data-state='running'] {
+    background: var(--g2);
+  }
+  .run-bar {
+    height: 2px;
+    background: var(--border);
+  }
+  .run-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3));
+    clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0);
+  }
+
+  .stages {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto 4.5rem;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 18px;
+    color: var(--muted);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .stage[data-state='passed'] {
+    color: var(--text);
+  }
+  .stage[data-state='running'] {
+    color: var(--text);
+    background: rgba(34, 211, 238, 0.06);
+  }
+  .st-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* Deploy scales out: one instance while it runs, all of them once it passes. */
+  .pips {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .pips i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--g3);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .stage[data-state='queued'] .pips i {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .stage[data-state='running'] .pips i {
+    background: var(--g2);
+  }
+  .stage[data-state='running'] .pips i:not(:first-child) {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .stage[data-state='passed'] .pips i:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  .stage[data-state='passed'] .pips i:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+  .st-tool {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: right;
+  }
+  .st-time {
+    text-align: right;
+    color: var(--muted);
+  }
+  .stage[data-state='queued'] .st-time {
+    visibility: hidden;
+  }
+  .st-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+  }
+  .st-icon svg {
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+  .i-queued {
+    stroke: #52525b;
+    stroke-dasharray: 2.5 3;
+  }
+  .i-running circle {
+    stroke: var(--border);
+  }
+  .i-running path {
+    stroke: var(--g2);
+  }
+  .i-passed {
+    stroke: var(--g3);
+  }
+  .stage[data-state='queued'] .i-queued,
+  .stage[data-state='running'] .i-running,
+  .stage[data-state='passed'] .i-passed {
+    opacity: 1;
+  }
+
+  .log {
+    border-top: 1px solid var(--border);
+    background: #08080a;
+    padding: 12px 18px;
+    min-height: calc(4 * 1.7em + 24px);
+    line-height: 1.7;
+    overflow: hidden;
+  }
+  .log :global(div) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .log :global(.cmd) {
+    color: var(--muted);
+  }
+  .log :global(.out) {
+    color: var(--g3);
+  }
+
+  .run-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .run-foot a {
+    color: var(--text);
+  }
+  .replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid #3f3f46;
+    border-radius: 99px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .replay:hover {
+    border-color: var(--g2);
+  }
+  /* Keep the button's space while hidden so the panel height never jumps. */
+  .replay[hidden] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .i-running {
+      animation: spin 0.9s linear infinite;
+      transform-origin: 50% 50%;
+    }
+    .run-dot[data-state='running'] {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .log :global(div:last-child) {
+      animation: line-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stage {
+      grid-template-columns: 20px minmax(0, 1fr) 4rem;
+      padding: 9px 14px;
+    }
+    .st-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* Deploy scales out: one instance while it runs, all of them once it passes. */
+  .pips {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .pips i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--g3);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .stage[data-state='queued'] .pips i {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .stage[data-state='running'] .pips i {
+    background: var(--g2);
+  }
+  .stage[data-state='running'] .pips i:not(:first-child) {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .stage[data-state='passed'] .pips i:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  .stage[data-state='passed'] .pips i:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+  .st-tool {
+      display: none;
+    }
+    .run-head,
+    .log,
+    .run-foot {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+  }
+</style>
+
+<script>
+  import { initPipelineRun } from '../scripts/pipeline-run';
+  initPipelineRun();
+</script>
