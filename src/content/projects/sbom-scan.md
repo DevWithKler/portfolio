@@ -21,7 +21,7 @@ At work, releases arrive as built WAR and JAR files, often without their source.
 </figure>
 
 <figure>
-<img src="/portfolio/projects/sbom-scan/report.png" alt="The dep-scan HTML report for a demo WAR: 35 vulnerabilities, listed per library with CVE, fix version, severity and score, starting with jackson-databind 2.11.4." width="1440" height="900" loading="lazy">
+<img src="/projects/sbom-scan/report.png" alt="The dep-scan HTML report for a demo WAR: 35 vulnerabilities, listed per library with CVE, fix version, severity and score, starting with jackson-databind 2.11.4." width="1440" height="900" loading="lazy">
 <figcaption>The report for a demo WAR built from public open-source libraries: 7 components, 35 known vulnerabilities, each with its fix version.</figcaption>
 </figure>
 

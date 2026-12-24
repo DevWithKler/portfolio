@@ -21,7 +21,7 @@ Delivery data is spread across Jenkins, GitHub Actions, GitHub pull requests and
 </figure>
 
 <figure>
-<img src="/portfolio/projects/devops-dashboard/dashboard-ui.png" alt="The DevOps dashboard: DORA metric cards with performer badges, pull request charts, build success rate, a latest builds list and rework rate." width="1440" height="900" loading="lazy">
+<img src="/projects/devops-dashboard/dashboard-ui.png" alt="The DevOps dashboard: DORA metric cards with performer badges, pull request charts, build success rate, a latest builds list and rework rate." width="1440" height="900" loading="lazy">
 <figcaption>The dashboard, shown here with sample data.</figcaption>
 </figure>
 

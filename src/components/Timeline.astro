@@ -74,8 +74,8 @@ const done = events.filter((e) => e.status !== 'planned').length;
     scrollbar-color: #3f3f46 transparent;
   }
   .tl {
-    --w: 220px;
-    --h: 620px;
+    --w: 250px;
+    --h: 680px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -153,6 +153,9 @@ const done = events.filter((e) => e.status !== 'planned').length;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+  }
+  .ev-top :global(.badge) {
+    white-space: nowrap;
   }
   .ev-kind {
     font-size: 0.7rem;
