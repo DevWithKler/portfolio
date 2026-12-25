@@ -30,6 +30,19 @@ My [earlier SBOM scripts](/projects/sbom-scan) cover Java builds from the comman
 <figcaption>Leaked secrets, including one inside a compiled Java class and one in a JAR within the WAR. Values are masked and never stored.</figcaption>
 </figure>
 
+## Supported files
+
+| File | What it is | Libraries it can list |
+| --- | --- | --- |
+| WAR, EAR | Java web app | Every bundled JAR |
+| JAR | Java app or library | Bundled libraries, or the dependencies in its Maven `pom.xml` |
+| AAB | Android app bundle | The full list that Google's build tools store in it |
+| APK | Android app | Only libraries that leave a version file behind |
+| IPA | iOS app | Only frameworks that state their version |
+| ZIP | Source code, or several packages | Lock files, `pom.xml` and bundled JARs |
+
+Every type is also checked for leaked keys, tokens, passwords and `.env` files. Adding a lock file to a ZIP with the APK or IPA fills in the missing libraries.
+
 ## Approach
 
 - **Unpack first, then scan.** Run directly on a package, Betterleaks reported no leaks. The worker opens every archive inside the archive and extracts text from compiled code, so hidden keys show up.
@@ -38,18 +51,6 @@ My [earlier SBOM scripts](/projects/sbom-scan) cover Java builds from the comman
 - **Says what it could not check.** An APK or IPA does not name all its libraries. A "Not checked" tab lists the gaps, so a clean report is not mistaken for proof.
 - **Secret values are never stored.** Only the type, the place, a masked form and a keyed fingerprint are kept. False alarms can be marked as not a secret.
 - **Safe to run.** Containers for the website and the scanner are read-only with no extra privileges, and image versions are pinned by digest.
-
-## Testing
-
-Results for the dummy packages, which hold old library versions and made-up keys:
-
-- WAR: 4 secrets, 68 vulnerabilities
-- Source ZIP: 4 secrets, 42 vulnerabilities
-- AAB: 2 secrets, 7 vulnerabilities
-- IPA: 2 secrets, 4 vulnerabilities
-- APK: 1 secret, 4 vulnerabilities
-- JAR with old libraries: no secrets, 9 vulnerabilities
-- Clean JAR: nothing found, passes
 
 ## Outcome
 

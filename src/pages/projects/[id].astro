@@ -123,6 +123,27 @@ const nodes = diagrams[entry.id];
     font-size: 0.88rem;
     color: var(--muted);
   }
+  .prose :global(table) {
+    width: 100%;
+    margin: 1.4em 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 16px 10px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .prose :global(td:first-child) {
+    font-weight: 600;
+  }
   .side {
     border-left: 1px solid var(--border);
     padding-left: clamp(0px, 2vw, 40px);
