@@ -149,6 +149,11 @@ const done = events.filter((e) => e.status !== 'planned').length;
     text-decoration: none;
     transition: border-color 0.2s;
   }
+  /* The end cards sit flush with the edge, so they narrow to stay clear of the next card on their side. */
+  .ev:first-child .ev-card,
+  .ev:last-child .ev-card {
+    width: max(150%, 250% - 162px);
+  }
   .ev:first-child .ev-card {
     left: 0;
     transform: none;
